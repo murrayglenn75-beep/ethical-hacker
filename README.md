@@ -1,5 +1,28 @@
 # Ethical Hacker v1.4.0
 
+## Start here: verified development snapshot
+
+The **v1.4.0 tag** and the **development snapshot tested below** are different revisions. The historical tag resolves to [5d466fa](https://github.com/murrayglenn75-beep/ethical-hacker/tree/5d466faa9ccadb4de593f9bac0825a9f1896a341); the snapshot for this example is [685d437](https://github.com/murrayglenn75-beep/ethical-hacker/tree/685d4373ab721cc05e35131d788fcd002b40f980). Do not carry default-branch test claims over to the old tag. The historical and current snapshots also differ in license metadata; confirm the intended license before creating a new release. No existing tags or license files were changed.
+
+From the development checkout, try a read-only scan of a tiny project you create yourself. These commands are for a POSIX shell and run locally without a service:
+
+```sh
+sample=$(mktemp -d)
+printf '%s\n' '{"name":"read-only-sample","version":"1.0.0","private":true}' > "$sample/package.json"
+printf '%s\n' 'export const greeting = "hello";' > "$sample/index.js"
+node cli.js scan "$sample"
+node cli.js gate "$sample"
+```
+
+Verified output for this sample:
+
+```text
+scan: filesScanned = 2; signals = []
+gate: status = PASS; summary.findings = 0
+```
+
+A clean sample confirms the command and report shape. It does not show detection coverage, prove a real project is secure, or authorize scanning third-party systems.
+
 > **Independent review:** [Reproduce the checks and inspect the trust boundaries](docs/REVIEWER_QUICKSTART.md). This guide separates documented evidence from production guarantees.
 
 
